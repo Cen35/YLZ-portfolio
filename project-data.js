@@ -629,6 +629,53 @@ window.YLZ_DEFAULT_PROJECTS = [
         note: '项目总结 · 用统一的视觉叙事让作品、过程与个人能力同时被看见'
       }
     ]
+  },
+  {
+    id: 'tss-contest',
+    name: 'TSS',
+    description: '智能竞赛管理系统，把赛事通知整理成可跟踪的备赛清单。',
+    introduction: '同时准备多场比赛时，TSS 帮你把每场比赛的任务、截止时间和计分点分开整理，还能回到通知原文核对规则。',
+    completionDate: '',
+    url: 'https://github.com/Cen35/TSS-Contest-Desktop',
+    tags: ['V1.5.2', 'AI', 'SQLITE'],
+    cover: 'assets/projects/tss-home.png',
+    coverName: 'TSS 首页.png',
+    images: ['assets/projects/tss-home.png'],
+    imageNames: ['TSS 首次创建比赛.png'],
+    toolkit: ['React', 'Electron', 'SQLite', 'Supabase', 'DeepSeek Flash', 'RapidOCR', 'BGE-small-zh-v1.5', 'Codex'],
+    caseStudy: [
+      {
+        id: 'outcome', label: '项目成果', code: 'RESULT 01', title: '从一份赛事通知到一张备赛清单',
+        summary: 'TSS 1.5.2 面向同时准备多场比赛的学生。选中比赛后，首页显示当前进度和倒计时，任务、计分点和注意事项可分别查看。',
+        paragraphs: ['导入赛事文件后，AI 先生成可编辑的草稿。用户对照原文确认后，再把规则应用到本场比赛。'],
+        points: ['顶部切换比赛，各场进度独立保存。', '逐项勾选任务，回到首页查看进度。', '本地记录仅用于跟踪准备情况，报名和提交仍需在官方平台完成。'],
+        note: '作品展示版本 1.5.2 · 以 Windows 为主演示平台，Android 和鸿蒙版尚未完成真机兼容性验证。打开项目可查看公开源码。'
+      },
+      {
+        id: 'solution', label: '问题与方案', code: 'SOLUTION 02', title: '几场比赛同时进行，怎样避免记错截止时间？',
+        summary: '通知散落在群聊和备忘录里，赛程一更新，旧日期和新规则就容易混在一起。',
+        paragraphs: ['先选比赛，再查看这场比赛的资料。切换比赛时，任务和计分点跟着切换，减少来回翻找通知的次数。'],
+        points: ['任务页集中核对期限。', '计分点与注意事项分开，方便提交前逐项检查。'], note: '使用场景 · 多场赛事并行准备'
+      },
+      {
+        id: 'evidence', label: '过程证据', code: 'PROCESS 03', title: '让每条提取出的规则都能回到原文',
+        summary: '将通知按页提取文字，分批交给 DeepSeek Flash，要求按固定格式返回分类、文件名、页码和连续引文。',
+        paragraphs: ['先用原型明确从导入到确认的操作顺序，再用 Codex 辅助实现页面、规则解析与桌面封装。核对时重点检查断句是否改变了原意。'],
+        points: ['缺少依据时回到原件确认。', '保留草稿编辑环节，由用户决定何时应用。'], note: '原始文件 → 分页解析 → 核对草稿 → 应用规则'
+      },
+      {
+        id: 'iterations', label: '迭代记录', code: 'VERSION 04', title: '按赛段整理规则，分清考试安排和评分条件',
+        summary: '同一份通知里，赛项名称、题量和分值常常挤在一张表里。1.5 系列重点改进了规则提取和分类，也修复了选择文件时窗口跳动的问题。',
+        paragraphs: ['1.5.0 按赛段提取规则，再与本场已应用的其他资料交叉核对。分批解析中断后，当前页面可以复用已成功的批次。手机端也增加了图片解析。'],
+        points: ['Windows 1.5.1 将考试安排、加分条件和评分说明分开展示，减少把赛项名称和题量误写进计分公式的情况。', 'Windows 1.5.2 修复展开账号后选择文件导致窗口上移的问题。把隐藏输入框移到按钮内部后，本机隔离测试中的偏移从约 413 像素降到 0。', 'Android 和鸿蒙 1.5.2 同步了评分分类与文件选择修复。'], note: '下一步 · 在云端账号下复测文件选择，并验证移动端真机兼容性。'
+      },
+      {
+        id: 'reflection', label: '学习复盘', code: 'REVIEW 05', title: '把核对规则的主动权留给参赛者',
+        summary: '提取结果写得再完整，参赛者也需要知道某个日期或加分条件来自通知的哪一页。',
+        paragraphs: ['这次实践让我学会把模型输出、人工核对和本地保存分开处理。解析失败时保留原文件，方便重试，也避免把空结果误当作整理完成。'],
+        points: ['提示词中明确分类和证据要求。', '后续可用不同排版的通知测试跨页条款和日期提取。'], note: '复盘 · 可追溯的 AI 辅助阅读'
+      }
+    ]
   }
 ];
 
